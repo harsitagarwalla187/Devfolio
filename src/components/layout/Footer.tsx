@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin, Twitter } from "lucide-react";
+import { footerData, contactInfo } from "@/constants/data";
 
 export function Footer() {
   return (
@@ -8,50 +9,58 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <Link href="/" className="text-xl font-bold tracking-tight">
-              DevPortfolio
+              {footerData.brand}
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-sm">
-              Building high-quality digital experiences for forward-thinking businesses. 
-              Let's turn your vision into reality.
+              {footerData.tagline}
             </p>
           </div>
           
           <div>
             <h3 className="font-semibold mb-4">Navigation</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/work" className="hover:text-foreground transition-colors">Work</Link></li>
-              <li><Link href="/services" className="hover:text-foreground transition-colors">Services</Link></li>
-              <li><Link href="/about" className="hover:text-foreground transition-colors">About</Link></li>
-              <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link></li>
+              {footerData.links.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="hover:text-foreground transition-colors">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold mb-4">Connect</h3>
             <div className="flex space-x-4">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Github size={20} />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Linkedin size={20} />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Twitter size={20} />
-                <span className="sr-only">Twitter</span>
-              </a>
+              {contactInfo.socials.map((social) => {
+                const Icon = social.platform === "GitHub" ? Github : social.platform === "LinkedIn" ? Linkedin : Twitter;
+                return (
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <Icon size={20} />
+                    <span className="sr-only">{social.label}</span>
+                  </a>
+                );
+              })}
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              hello@example.com
+              {contactInfo.email}
             </p>
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} DevPortfolio. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="#" className="hover:text-foreground">Privacy Policy</Link>
-            <Link href="#" className="hover:text-foreground">Terms of Service</Link>
+             {footerData.legal.map((item) => (
+               <Link key={item.name} href={item.href} className="hover:text-foreground">
+                 {item.name}
+               </Link>
+             ))}
           </div>
         </div>
       </div>

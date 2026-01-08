@@ -50,7 +50,7 @@ export default function AboutPage() {
                {/* Placeholder for profile image */}
                <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent z-10" />
                <Image 
-                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2574&auto=format&fit=crop" 
+                 src="/my_photo.jpg" 
                  alt="Portrait"
                  fill
                  className="object-cover"

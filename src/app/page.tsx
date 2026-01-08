@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects, services } from "@/constants/data";
+import { projects, services, upworkId } from "@/constants/data";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -53,7 +53,7 @@ export default function Home() {
                 <Link href="/work">View My Work</Link>
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
-                <Link href="/contact">Hire Me</Link>
+                <Link href={upworkId} target="_blank" rel="noopener noreferrer">Hire Me</Link>
               </Button>
             </motion.div>
 
@@ -136,7 +136,7 @@ export default function Home() {
             Let's discuss your requirements and how we can work together to achieve your goals.
           </p>
           <Button size="lg" variant="secondary" asChild>
-            <Link href="/contact">Get in Touch</Link>
+            <Link href={upworkId} target="_blank" rel="noopener noreferrer">Get in Touch</Link>
           </Button>
         </div>
       </section>

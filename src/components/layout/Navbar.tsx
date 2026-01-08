@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { upworkId } from "@/constants/data";
 
 const links = [
   { href: "/", label: "Home" },
@@ -50,7 +51,7 @@ export function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center">
             <Button asChild size="sm">
-              <Link href="/contact">Hire Me</Link>
+              <Link href={upworkId} target="_blank" rel="noopener noreferrer">Hire Me</Link>
             </Button>
           </div>
 
@@ -93,7 +94,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Button asChild size="sm" className="w-full">
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
+                <Link href={upworkId} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
                   Hire Me
                 </Link>
               </Button>
